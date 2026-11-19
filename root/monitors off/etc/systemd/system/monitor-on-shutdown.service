@@ -4,8 +4,8 @@ Description=monitor-on-shutdown
 [Service]
 Type=oneshot
 RemainAfterExit=true
-ExecStop=sh /home/qwerty/scripts/monitors-off.sh
+ExecStop=/bin/sh /home/qwerty/scripts/monitors-off
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=shutdown.target
 
