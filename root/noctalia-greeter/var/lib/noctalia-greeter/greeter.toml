@@ -1,0 +1,22 @@
+[appearance]
+# Color scheme name: "Synced" (palette below or Sync sync.toml), or a builtin
+# like "Noctalia", "Catppuccin", .... Overrides last UI pick in sync.toml when set.
+scheme = "Tokyo-Night"
+
+[idle]
+# Seconds with no input before blanking outputs; 0 disables (range 0-86400).
+timeout = 300
+
+[cursor]
+# Exact, case-sensitive theme directory name (for example, Arch Breeze is breeze_cursors).
+theme = "capitaine-cursors"
+size = 24
+
+[pointer]
+# Acceleration profile: "flat" (default) or "adaptive".
+accel_profile = "flat"
+
+[keyboard]
+# Comma-separated for multiple layouts.
+layout = "gb"
+numlock = true
