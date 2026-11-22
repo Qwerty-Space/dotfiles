@@ -1,11 +1,25 @@
 [Default Applications]
-x-scheme-handler/tg=userapp-Telegram Desktop-QGQDW0.desktop
+x-scheme-handler/tg=org.telegram.desktop.desktop
 x-scheme-handler/discord-527978676525072386=yuna.desktop
 image/png=qimgv.desktop;
 audio/flac=mpv.desktop;
 application/x-shellscript=code-oss.desktop;vim.desktop;
 image/jpeg=pix.desktop;
 inode/directory=xranger.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/chrome=firefox.desktop
+text/html=firefox.desktop
+application/x-extension-htm=firefox.desktop
+application/x-extension-html=firefox.desktop
+application/x-extension-shtml=firefox.desktop
+application/xhtml+xml=firefox.desktop
+application/x-extension-xhtml=firefox.desktop
+application/x-extension-xht=firefox.desktop
+x-scheme-handler/sidequest=SideQuest.desktop
+x-scheme-handler/discord=vesktop.desktop
+x-scheme-handler/sgnl=signal.desktop
+x-scheme-handler/signalcaptcha=signal.desktop
 
 [Added Associations]
 image/png=pix.desktop;
@@ -13,6 +27,19 @@ audio/flac=mpv.desktop;
 application/x-shellscript=code-oss.desktop;vim.desktop;
 image/jpeg=pix.desktop;
 application/octet-stream=code-oss.desktop;
-x-scheme-handler/tg=userapp-Telegram Desktop-PH36R0.desktop;userapp-Telegram Desktop-QGQDW0.desktop;
+x-scheme-handler/tg=userapp-Telegram Desktop-GSNN70.desktop;userapp-Telegram Desktop-6EGK70.desktop;userapp-Telegram Desktop-03RR70.desktop;userapp-Telegram Desktop-7NQF90.desktop;userapp-Telegram Desktop-ON6Q90.desktop;userapp-Telegram Desktop-XGV7A1.desktop;userapp-Telegram Desktop-IVU6B1.desktop;userapp-Telegram Desktop-H1V6B1.desktop;userapp-Telegram Desktop-YW6EF1.desktop;userapp-Telegram Desktop-FWA7G1.desktop;userapp-Telegram Desktop-WD0VJ1.desktop;userapp-Telegram Desktop-0R8PO1.desktop;userapp-Telegram Desktop-29OOQ1.desktop;org.telegram.desktop.desktop;userapp-Telegram Desktop-7ZP0W1.desktop;userapp-Telegram Desktop-A6XG01.desktop;
 application/pdf=firefox.desktop;
 video/mp4=mpv.desktop;
+application/x-zerosize=xrifle.desktop;
+x-scheme-handler/http=firefox.desktop;
+x-scheme-handler/https=firefox.desktop;
+x-scheme-handler/chrome=firefox.desktop;
+text/html=firefox.desktop;
+application/x-extension-htm=firefox.desktop;
+application/x-extension-html=firefox.desktop;
+application/x-extension-shtml=firefox.desktop;
+application/xhtml+xml=firefox.desktop;
+application/x-extension-xhtml=firefox.desktop;
+application/x-extension-xht=firefox.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop;libreoffice-writer.desktop;
+application/ics=org.mozilla.Thunderbird.desktop;
