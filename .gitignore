@@ -20,3 +20,4 @@ home/tmux/.config/tmux/.github/funding.yml
 home/tl/scripts/tl/config.py
 /home/gimp/.config/GIMP/3.0
 /home/winboat/.local/bin/winboat
+/home/nvim-lazyvim/.config/nvim/lazy-lock.json
