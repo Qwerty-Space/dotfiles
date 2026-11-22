@@ -99,8 +99,8 @@ corner_radius = 0
 radius = 3
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
-# [appearance.title_bar]
-# mode = "on" # Follow client decoration preferences.
+[appearance.title_bar]
+mode = "off" # Follow client decoration preferences.
 # Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
 # Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
 # height = 28
@@ -386,6 +386,10 @@ match.app_id = "^dev.noctalia.Noctalia$"
 # default_floating_size_px = { width = 1020, height = 900 }
 default_scrolling_extent_px = 1365
 
+[[window_rule]]
+match.app_id = "^dev.noctalia.luciole$"
+match.is_floating = true
+default_floating_size_px = { width = 1300, height = 816 }
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.UmbrielSharePicker$"
@@ -428,6 +432,10 @@ default_floating = true
 match.app_id = "^firefox$"
 default_maximize = true
 default_output = "HDMI-A-1"
+
+[[window_rule]]
+match.app_id = "^filezilla$"
+default_maximize = true
 
 [[window_rule]]
 match.app_id = "^watch$"
