@@ -1,9 +1,10 @@
-#!/bin/sh
+#!/bin/bash
 
 set -e
 pausepath=/run/user/1000/wallpaper_paused
 safepath=/run/user/1000/wallpaper_safe
 lockimg="/tmp/lockimg.png"
+pidfile="/tmp/mpvpaper.pid"
 
 # Default values
 force=false
@@ -45,13 +46,26 @@ set_wp() {
 
   case "$mime" in
     image/gif|video/*)
-      mpvpaper -s -a full -f -o "no-audio loop" ALL "$wallpaper"
+      mpvpaper -s -a full -o "no-audio loop" ALL "$wallpaper" > /dev/null &
+      pid=$!
       ;;
     *)
       noctalia msg wallpaper-set "$wallpaper"
-      sleep 2; pkill mpvpaper
       ;;
   esac
+
+
+  if [ -e "$pidfile" ]; then
+    echo "Removing pidfile"
+    mpvpid=$(<"$pidfile")
+    rm "$pidfile"
+    sleep 2; pkill -p $mpvpid
+  fi
+
+  if [[ -n $pid ]]; then
+    echo "Writing pidfile"
+    echo "$pid" > "$pidfile"
+  fi
 
   echo "Set wallpaper to $(basename "$wallpaper")" >&2
 }
