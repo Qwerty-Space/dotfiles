@@ -26,15 +26,16 @@ files = []
 [general]
 autostart = [
   "noctalia",
+  # "xembedsniproxy",
   "Telegram",
-  "kitty -1 --session ~/.config/kitty/sessions/launch.kitty-session",
   "firefox",
   "solarr -w hide",
   "fcitx5",
   "steam",
   "vesktop --proxy-server=socks5://127.0.0.1:50206",
   "keepassxc",
-  "udiskie --tray"
+  "udiskie --tray",
+  "kitty -1 --session ~/.config/kitty/sessions/launch.kitty-session",
 ]
 
 show_cheatsheet = false
@@ -82,10 +83,12 @@ show_cheatsheet = false
 [output.DP-1]
 mode = "1920x1080@144"
 position = [1920, 0]
+vrr = "always"
 
 [output.HDMI-A-1]
 mode = "1920x1080@144"
 position = [0,0]
+vrr = "always"
 
 # ==============================================================================
 # Appearance
@@ -96,7 +99,9 @@ position = [0,0]
 corner_radius = 0
 
 [appearance.blur]
-radius = 3
+enabled = true
+# radius = 3
+# passes = 4
 
 # Optional title bar with modifier-free dragging and floating frame resizing.
 # [appearance.title_bar]
@@ -260,14 +265,10 @@ theme = "capitaine-cursors"
 # "Mod+F1" = "window-focus-next"
 "Mod+Tab" = "spawn noctalia msg window-switcher current hold"
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
-"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Left" = "window-move-or-output-left"
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
-"Mod+Shift+Right" = "column-move-right"
-"Mod+Alt+Left" = "workspace-move-to-output-left"
-"Mod+Alt+Right" = "workspace-move-to-output-right"
-"Mod+Alt+Up" = "workspace-move-up"
-"Mod+Alt+Down" = "workspace-move-down"
+"Mod+Shift+Right" = "window-move-or-output-right"
 "Mod+Backspace" = "output-focus-next"
 
 # Window state and layout
@@ -318,6 +319,10 @@ theme = "capitaine-cursors"
 "Mod+Shift+7" = "window-move-to-workspace 7"
 "Mod+Shift+8" = "window-move-to-workspace 8"
 "Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+Alt+Left" = "workspace-move-to-output-left"
+"Mod+Alt+Right" = "workspace-move-to-output-right"
+"Mod+Alt+Up" = "workspace-move-up"
+"Mod+Alt+Down" = "workspace-move-down"
 
 # Scratchpad
 # "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -387,8 +392,8 @@ match.app_id = "^dev.noctalia.Noctalia$"
 default_scrolling_extent_px = 1365
 
 [[window_rule]]
-match.app_id = "^dev.noctalia.luciole$"
-match.is_floating = true
+match.app_id = "^dev.noctalia.luciole-chooser$"
+default_floating = true
 default_floating_size_px = { width = 1300, height = 816 }
 
 [[window_rule]]
@@ -428,14 +433,20 @@ match.app_id = "^org\\.telegram\\.desktop"
 match.title = "^Media viewer$"
 default_floating = true
 
+# Maximised windows
 [[window_rule]]
-match.app_id = "^firefox$"
+match.app_id = [
+  "^firefox$",
+  "^filezilla$",
+  "^puddletag$",
+]
 default_maximize = true
-default_output = "HDMI-A-1"
 
 [[window_rule]]
-match.app_id = "^filezilla$"
+match.app_id = "^firefox$"
+match.at_startup = true
 default_maximize = true
+default_output = "HDMI-A-1"
 
 [[window_rule]]
 match.app_id = "^watch$"
@@ -455,6 +466,7 @@ default_focused = false
 [[window_rule]]
 match.app_id = "steam$"
 match.title = "^Steam$"
+match.at_startup = true
 default_scrolling_column = "gamesocial"
 default_column_display = "tabbed"
 default_output = "DP-1"
@@ -484,7 +496,14 @@ match.app_id = "steam_app_4162040"
 match.title = "Zenless Zone Zero"
 default_output = "DP-1"
 default_workspace = 2
+default_focused = false
 default_maximize = true
+
+[[window_rule]]
+match.app_id = "steam_app_4162040"
+match.title = "^$"
+match.is_floating = true
+default_scratchpad = "default"
 default_focused = false
 
 [[window_rule]]
@@ -493,10 +512,6 @@ match.title = "ZenlessZoneZero"
 default_fullscreen = true
 default_output = "HDMI-A-1"
 default_workspace = 4
-
-[[window_rule]]
-match.app_id = "steam_app_4162040"
-match.is_floating = true
 
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
