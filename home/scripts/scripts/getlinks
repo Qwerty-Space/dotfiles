@@ -11,7 +11,9 @@ usage() {
   printf "%-24s %s\n" "-e, --extensions <EXT>" "Optional comma-separated list of file extensions to filter links."
   printf "%-24s %s\n" "-p, --pattern <PATTERN>" "Optional regex pattern to filter links matching the pattern."
   printf "%-24s %s\n" "                        " "See man grep(1) for regex pattern syntax."
+  printf "%-24s %s\n" "-c, --copy" "Optional: Copy output automatically.  (requires wl-clipboard)"
   printf "%-24s %s\n" "-n, --no-number" "Optional: Do not number the links in the output."
+  printf "%-24s %s\n" "-o, --no-echo" "Optional: Do not echo the output of the command"
   printf "%-24s %s\n" "-h, --help" "Display this help message."
   echo ""
   echo "Examples:"
@@ -31,8 +33,10 @@ usage() {
   echo ""
   exit 1
 }
-# Initialize number_links before parsing arguments
+# Initialize variables before parsing arguments
+copy=false
 number_links=true
+echo_output=true
 
 # Parse named arguments
 while [[ "$#" -gt 0 ]]; do
@@ -51,7 +55,9 @@ while [[ "$#" -gt 0 ]]; do
                 usage
             fi
             pattern="$2"; shift ;;
+        -c|--copy) copy=true ;;
         -n|--no-number) number_links=false ;;
+        -o|--no-echo) echo_output=false ;;
         -h|--help) usage ;;
         *) echo "Unknown parameter passed: $1"; usage ;;
     esac
@@ -102,8 +108,22 @@ links=$(echo "$links" | awk '{print $NF}')
 
 # Conditionally run nl based on the variable
 if [ "$number_links" = true ]; then
-    echo "$links" | nl -w1 -s'. ' | sed 's/^ *//; s/ *$//; G'
+    output=$(echo "$links" | nl -w1 -s'. ' | sed 's/^ *//; s/ *$//; G')
 else
-    echo "$links" | sed 's/^ *//; s/ *$//; G'
+    output=$(echo "$links" | sed 's/^ *//; s/ *$//; G')
 fi
+
+if [ "$echo_output" = true ]; then
+    echo "$output"
+fi
+
+if [ "$copy" = true ]; then
+    echo
+    if wl-copy "$output"; then
+        echo "Links copied to clipboard"
+    else
+        echo "wl-copy failed: is wl-clipboard installed and are you in a Wayland session?"
+    fi
+fi
+
 
