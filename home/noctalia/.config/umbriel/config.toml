@@ -240,6 +240,8 @@ theme = "capitaine-cursors"
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+N" = "spawn noctalia msg panel-toggle control-center"
+"Mod+A" = "spawn noctalia msg panel-toggle control-center audio"
+"Mod+B" = "spawn noctalia msg panel-toggle dunarand/bookmarks:panel searcdunarand/bookmarks:panel searchh"
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -501,7 +503,7 @@ default_maximize = true
 
 [[window_rule]]
 match.app_id = "steam_app_4162040"
-match.title = "^$"
+match.title = ""
 match.is_floating = true
 default_scratchpad = "default"
 default_focused = false
